@@ -1,0 +1,558 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+
+    <!-- ========================================= -->
+    <!-- PAGE TITLE -->
+    <!-- ========================================= -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2 class="mb-0">
+            Admin Dashboard
+        </h2>
+
+        <a
+            href="{{ url_for('issue.public_map') }}"
+            class="btn btn-primary"
+        >
+            <i class="bi bi-map"></i>
+            View Issue Map
+        </a>
+
+    </div>
+
+
+    <!-- ========================================= -->
+    <!-- STATISTICS -->
+    <!-- ========================================= -->
+
+    <div class="row g-4 mb-4">
+
+
+        <!-- Total Users -->
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm text-center">
+
+                <div class="card-body">
+
+                    <h2>
+                        {{ total_users }}
+                    </h2>
+
+                    <p class="text-muted mb-0">
+                        Total Users
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Total Issues -->
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm text-center">
+
+                <div class="card-body">
+
+                    <h2>
+                        {{ total_issues }}
+                    </h2>
+
+                    <p class="text-muted mb-0">
+                        Total Issues
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Pending -->
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm text-center">
+
+                <div class="card-body">
+
+                    <h2>
+                        {{ pending }}
+                    </h2>
+
+                    <p class="text-muted mb-0">
+                        Pending
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Resolved -->
+
+        <div class="col-md-3">
+
+            <div class="card shadow-sm text-center">
+
+                <div class="card-body">
+
+                    <h2>
+                        {{ resolved }}
+                    </h2>
+
+                    <p class="text-muted mb-0">
+                        Resolved
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================= -->
+    <!-- IN PROGRESS -->
+    <!-- ========================================= -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body text-center">
+
+            <h2>
+                {{ in_progress }}
+            </h2>
+
+            <p class="text-muted mb-0">
+                Issues In Progress
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================= -->
+    <!-- CHARTS -->
+    <!-- ========================================= -->
+
+    <div class="row g-4 mb-4">
+
+
+        <!-- STATUS CHART -->
+
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <h5 class="mb-3">
+                        Issue Status
+                    </h5>
+
+                    <canvas id="statusChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CATEGORY CHART -->
+
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <h5 class="mb-3">
+                        Issues by Category
+                    </h5>
+
+                    <canvas id="categoryChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================= -->
+    <!-- REPORTED ISSUES -->
+    <!-- ========================================= -->
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+
+            <!-- Header -->
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+
+                <h4 class="mb-0">
+                    Reported Issues
+                </h4>
+
+
+                <!-- STATUS FILTER -->
+
+                <form
+                    method="GET"
+                    action="{{ url_for('admin.dashboard') }}"
+                >
+
+                    <select
+                        name="status"
+                        class="form-select"
+                        onchange="this.form.submit()"
+                    >
+
+                        <option
+                            value="All"
+                            {% if selected_status == "All" %}
+                                selected
+                            {% endif %}
+                        >
+                            All Issues
+                        </option>
+
+
+                        <option
+                            value="Pending"
+                            {% if selected_status == "Pending" %}
+                                selected
+                            {% endif %}
+                        >
+                            Pending
+                        </option>
+
+
+                        <option
+                            value="In Progress"
+                            {% if selected_status == "In Progress" %}
+                                selected
+                            {% endif %}
+                        >
+                            In Progress
+                        </option>
+
+
+                        <option
+                            value="Resolved"
+                            {% if selected_status == "Resolved" %}
+                                selected
+                            {% endif %}
+                        >
+                            Resolved
+                        </option>
+
+                    </select>
+
+                </form>
+
+            </div>
+
+
+            <!-- ================================= -->
+            <!-- ISSUE TABLE -->
+            <!-- ================================= -->
+
+            <div class="table-responsive">
+
+                <table
+                    class="table table-bordered table-hover align-middle"
+                >
+
+                    <thead class="table-dark">
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Citizen</th>
+
+                            <th>Category</th>
+
+                            <th>Title</th>
+
+                            <th>Status</th>
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                        {% for issue in issues %}
+
+                        <tr>
+
+
+                            <!-- ID -->
+
+                            <td>
+                                {{ issue.id }}
+                            </td>
+
+
+                            <!-- Citizen -->
+
+                            <td>
+                                {{ issue.citizen_name or "Unknown" }}
+                            </td>
+
+
+                            <!-- Category -->
+
+                            <td>
+                                {{ issue.category }}
+                            </td>
+
+
+                            <!-- Title -->
+
+                            <td>
+                                {{ issue.title }}
+                            </td>
+
+
+                            <!-- Status -->
+
+                            <td>
+
+                                {% if issue.status == "Pending" %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        Pending
+                                    </span>
+
+                                {% elif issue.status == "In Progress" %}
+
+                                    <span class="badge bg-primary">
+                                        In Progress
+                                    </span>
+
+                                {% elif issue.status == "Resolved" %}
+
+                                    <span class="badge bg-success">
+                                        Resolved
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-secondary">
+                                        {{ issue.status }}
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+
+                            <!-- Action -->
+
+                            <td>
+
+                                <a
+                                    href="{{ url_for('admin.issue_detail', issue_id=issue.id) }}"
+                                    class="btn btn-primary btn-sm"
+                                >
+                                    <i class="bi bi-eye"></i>
+                                    View
+                                </a>
+
+                            </td>
+
+
+                        </tr>
+
+
+                        {% else %}
+
+                        <tr>
+
+                            <td
+                                colspan="6"
+                                class="text-center text-muted py-4"
+                            >
+
+                                No issues found for this status.
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<!-- Chart.js -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<script>
+
+
+// --------------------------------------------------
+// STATUS CHART
+// --------------------------------------------------
+
+const statusChart =
+    document.getElementById("statusChart");
+
+
+new Chart(statusChart, {
+
+    type: "doughnut",
+
+    data: {
+
+        labels: [
+            "Pending",
+            "In Progress",
+            "Resolved"
+        ],
+
+        datasets: [
+
+            {
+
+                data: [
+                    {{ pending }},
+                    {{ in_progress }},
+                    {{ resolved }}
+                ]
+
+            }
+
+        ]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+
+                position: "bottom"
+
+            }
+
+        }
+
+    }
+
+});
+
+
+// --------------------------------------------------
+// CATEGORY CHART
+// --------------------------------------------------
+
+const categoryChart =
+    document.getElementById("categoryChart");
+
+
+new Chart(categoryChart, {
+
+    type: "bar",
+
+    data: {
+
+        labels:
+            {{ category_labels | tojson }},
+
+        datasets: [
+
+            {
+
+                label: "Number of Issues",
+
+                data:
+                    {{ category_values | tojson }}
+
+            }
+
+        ]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        scales: {
+
+            y: {
+
+                beginAtZero: true,
+
+                ticks: {
+
+                    precision: 0
+
+                }
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

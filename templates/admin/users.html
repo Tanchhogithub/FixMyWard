@@ -1,0 +1,119 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Users{% endblock %}
+
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+    <h2 class="mb-4">
+        Manage Users
+    </h2>
+
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <h4 class="mb-3">
+                Registered Users
+            </h4>
+
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover align-middle">
+
+                    <thead class="table-dark">
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Name</th>
+
+                            <th>Email</th>
+
+                            <th>Role</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for user in users %}
+
+                        <tr>
+
+                            <td>
+                                {{ user.id }}
+                            </td>
+
+                            <td>
+                                {{ user.full_name }}
+                            </td>
+
+                            <td>
+                                {{ user.email }}
+                            </td>
+
+                            <td>
+
+                                {% if user.role == "admin" %}
+
+                                    <span class="badge bg-danger">
+                                        Admin
+                                    </span>
+
+                                {% elif user.role == "officer" %}
+
+                                    <span class="badge bg-primary">
+                                        Officer
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-success">
+                                        Citizen
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+
+                        {% else %}
+
+                        <tr>
+
+                            <td
+                                colspan="4"
+                                class="text-center text-muted"
+                            >
+
+                                No users found.
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

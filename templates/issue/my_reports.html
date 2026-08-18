@@ -1,0 +1,124 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Track My Issues{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+    <h2 class="mb-4">
+        Track My Issues
+    </h2>
+
+    <p class="text-muted">
+        View the issues you have reported and check their current status.
+    </p>
+
+
+    {% if issues %}
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>ID</th>
+                    <th>Category</th>
+                    <th>Title</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for issue in issues %}
+
+                <tr>
+
+                    <td>
+                        {{ issue.id }}
+                    </td>
+
+                    <td>
+                        {{ issue.category }}
+                    </td>
+
+                    <td>
+                        {{ issue.title }}
+                    </td>
+
+                    <td>
+
+                        {% if issue.status == "Pending" %}
+
+                            <span class="badge bg-warning text-dark">
+                                Pending
+                            </span>
+
+                        {% elif issue.status == "In Progress" %}
+
+                            <span class="badge bg-primary">
+                                In Progress
+                            </span>
+
+                        {% elif issue.status == "Resolved" %}
+
+                            <span class="badge bg-success">
+                                Resolved
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-secondary">
+                                {{ issue.status }}
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        <a
+                            href="/issue/{{ issue.id }}"
+                            class="btn btn-primary btn-sm"
+                        >
+                            View Details
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    {% else %}
+
+        <div class="alert alert-info">
+
+            You have not reported any issues yet.
+
+            <a href="/report" class="alert-link">
+                Report an Issue
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

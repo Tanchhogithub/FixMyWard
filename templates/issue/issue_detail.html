@@ -1,0 +1,173 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Issue Details{% endblock %}
+
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+    <h1>Issue Details</h1>
+
+    <hr>
+
+
+    <!-- Issue Information -->
+
+    <p>
+        <strong>Category:</strong>
+        {{ issue.category }}
+    </p>
+
+
+    <p>
+        <strong>Title:</strong>
+        {{ issue.title }}
+    </p>
+
+
+    <p>
+        <strong>Description:</strong>
+    </p>
+
+    <p>
+        {{ issue.description }}
+    </p>
+
+
+    <p>
+        <strong>Status:</strong>
+
+        {% if issue.status == "Pending" %}
+
+            <span class="badge bg-warning text-dark">
+                Pending
+            </span>
+
+        {% elif issue.status == "In Progress" %}
+
+            <span class="badge bg-primary">
+                In Progress
+            </span>
+
+        {% elif issue.status == "Resolved" %}
+
+            <span class="badge bg-success">
+                Resolved
+            </span>
+
+        {% else %}
+
+            <span class="badge bg-secondary">
+                {{ issue.status }}
+            </span>
+
+        {% endif %}
+
+    </p>
+
+
+    <!-- Photo -->
+
+    {% if issue.image %}
+
+        <p>
+            <strong>Photo:</strong>
+        </p>
+
+        <img
+            src="{{ url_for('static', filename=issue.image) }}"
+            class="img-fluid rounded mb-4"
+            style="max-width: 600px;"
+            alt="Issue photo"
+        >
+
+    {% endif %}
+
+
+    <hr>
+
+
+    <!-- Update History -->
+
+    <h2>Update History</h2>
+
+
+    {% if updates %}
+
+        {% for update in updates %}
+
+            <div class="card mb-3">
+
+                <div class="card-body">
+
+                    <p>
+                        <strong>Status:</strong>
+
+                        {% if update.status == "Pending" %}
+
+                            <span class="badge bg-warning text-dark">
+                                Pending
+                            </span>
+
+                        {% elif update.status == "In Progress" %}
+
+                            <span class="badge bg-primary">
+                                In Progress
+                            </span>
+
+                        {% elif update.status == "Resolved" %}
+
+                            <span class="badge bg-success">
+                                Resolved
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-secondary">
+                                {{ update.status }}
+                            </span>
+
+                        {% endif %}
+
+                    </p>
+
+
+                    {% if update.comment %}
+
+                        <p>
+                            <strong>Comment:</strong>
+                            {{ update.comment }}
+                        </p>
+
+                    {% endif %}
+
+
+                    <p class="text-muted mb-0">
+
+                        Updated by:
+                        {{ update.full_name }}
+
+                        <br>
+
+                        {{ update.created_at }}
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p class="text-muted">
+            No updates yet.
+        </p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

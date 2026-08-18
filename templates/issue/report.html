@@ -1,0 +1,208 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Report Issue{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow">
+
+                <div class="card-body">
+
+                    <h2 class="mb-4">
+                        <i class="bi bi-exclamation-triangle-fill text-danger"></i>
+                        Report a Civic Issue
+                    </h2>
+
+                    {% with messages = get_flashed_messages() %}
+                        {% if messages %}
+                            <div class="alert alert-success">
+                                {{ messages[0] }}
+                            </div>
+                        {% endif %}
+                    {% endwith %}
+
+                    <form method="POST" enctype="multipart/form-data">
+
+                        <div class="mb-3">
+                            <label class="form-label">Category</label>
+
+                            <select
+                                name="category"
+                                class="form-select"
+                                required>
+
+                                <option value="" selected disabled>
+                                    Select Category
+                                </option>
+
+                                <option value="Road Damage">🛣 Road Damage</option>
+                                <option value="Garbage">🗑 Garbage</option>
+                                <option value="Streetlight">💡 Streetlight</option>
+                                <option value="Water Leakage">💧 Water Leakage</option>
+                                <option value="Drainage">🚰 Drainage</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Title
+                            </label>
+
+                            <input
+                                type="text"
+                                name="title"
+                                class="form-control"
+                                required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Description
+                            </label>
+
+                            <textarea
+                                name="description"
+                                rows="5"
+                                class="form-control"
+                                required></textarea>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Select Location
+                            </label>
+
+                            <div id="map" style="height:400px;border-radius:10px;"></div>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6">
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Latitude
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="latitude"
+                                        name="latitude"
+                                        class="form-control"
+                                        readonly
+                                        required>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Longitude
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="longitude"
+                                        name="longitude"
+                                        class="form-control"
+                                        readonly
+                                        required>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                          <label class="form-label">
+
+                              Upload Photo (Optional)
+
+                          </label>
+
+                          <input
+                            type="file"
+                            name="image"
+                            class="form-control"
+                            accept="image/*">
+
+                        </div>
+
+                        <div class="d-grid">
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary btn-lg">
+
+                                Submit Report
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+
+const map = L.map('map').setView([26.4525, 87.2718], 13);
+
+L.tileLayer(
+    'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {
+        attribution: '&copy; OpenStreetMap contributors'
+    }
+).addTo(map);
+
+let marker;
+
+map.on('click', function(e){
+
+    if(marker){
+        map.removeLayer(marker);
+    }
+
+    marker = L.marker(e.latlng).addTo(map);
+
+    document.getElementById("latitude").value = e.latlng.lat.toFixed(6);
+    document.getElementById("longitude").value = e.latlng.lng.toFixed(6);
+
+});
+
+</script>
+
+{% endblock %}

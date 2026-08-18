@@ -1,0 +1,174 @@
+{% extends "layouts/base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2>Issue Details</h2>
+
+    <hr>
+
+    <p>
+        <strong>Citizen:</strong>
+        {{ issue.full_name }}
+    </p>
+
+    <p>
+        <strong>Category:</strong>
+        {{ issue.category }}
+    </p>
+
+    <p>
+        <strong>Title:</strong>
+        {{ issue.title }}
+    </p>
+
+    <p>
+        <strong>Description:</strong>
+    </p>
+
+    <p>{{ issue.description }}</p>
+
+    <p>
+        <strong>Current Status:</strong>
+        {{ issue.status }}
+    </p>
+
+    {% if issue.image %}
+        <p>
+            <strong>Photo:</strong>
+        </p>
+
+        <img
+            src="{{ url_for('static', filename=issue.image) }}"
+            width="400"
+            class="img-fluid rounded mb-4"
+        >
+    {% endif %}
+
+
+    <!-- Update Issue -->
+
+    <hr>
+
+    <h4>Update Issue</h4>
+
+    <form method="POST">
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Status
+            </label>
+
+            <select
+                name="status"
+                class="form-select"
+                required
+            >
+
+                <option
+                    value="Pending"
+                    {% if issue.status == "Pending" %}selected{% endif %}
+                >
+                    Pending
+                </option>
+
+                <option
+                    value="In Progress"
+                    {% if issue.status == "In Progress" %}selected{% endif %}
+                >
+                    In Progress
+                </option>
+
+                <option
+                    value="Resolved"
+                    {% if issue.status == "Resolved" %}selected{% endif %}
+                >
+                    Resolved
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Comment
+            </label>
+
+            <textarea
+                name="comment"
+                class="form-control"
+                rows="3"
+                placeholder="Add a comment about this update..."
+            ></textarea>
+
+        </div>
+
+
+        <button
+            type="submit"
+            class="btn btn-primary"
+        >
+            Update Issue
+        </button>
+
+    </form>
+
+
+    <!-- Update History -->
+
+    <hr class="mt-5">
+
+    <h4>Update History</h4>
+
+    {% if updates %}
+
+        {% for update in updates %}
+
+            <div class="card mb-3">
+
+                <div class="card-body">
+
+                    <strong>
+                        {{ update.full_name }}
+                    </strong>
+
+                    <p class="mb-1">
+                        <strong>Status:</strong>
+                        {{ update.status }}
+                    </p>
+
+                    {% if update.comment %}
+
+                        <p class="mb-1">
+                            <strong>Comment:</strong>
+                            {{ update.comment }}
+                        </p>
+
+                    {% endif %}
+
+                    <small class="text-muted">
+                        {{ update.created_at }}
+                    </small>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p class="text-muted">
+            No updates yet.
+        </p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

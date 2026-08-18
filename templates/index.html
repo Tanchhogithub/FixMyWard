@@ -1,0 +1,222 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Home | FixMyWard{% endblock %}
+
+
+{% block content %}
+
+<div class="container">
+
+    <!-- ========================================= -->
+    <!-- HERO SECTION -->
+    <!-- ========================================= -->
+
+    <div class="text-center py-5">
+
+        <h1 class="display-4 fw-bold mb-4">
+            Report Civic Issues Easily
+        </h1>
+
+
+        <p class="lead mb-4">
+
+            Help your municipality solve local problems like
+            damaged roads, garbage, broken streetlights,
+            drainage issues, and water leakage.
+
+        </p>
+
+
+        <!-- ========================================= -->
+        <!-- PUBLIC MAP -->
+        <!-- ========================================= -->
+
+        <div class="mb-4">
+
+            <a
+                href="{{ url_for('issue.public_map') }}"
+                class="btn btn-outline-primary btn-lg"
+            >
+                <i class="bi bi-map"></i>
+                View Issue Map
+            </a>
+
+        </div>
+
+
+        <!-- ========================================= -->
+        <!-- LOGGED-IN USER -->
+        <!-- ========================================= -->
+
+        {% if session.get("user_id") %}
+
+
+            <!-- ================================= -->
+            <!-- CITIZEN -->
+            <!-- ================================= -->
+
+            {% if session.get("role") == "citizen" %}
+
+                <a
+                    href="{{ url_for('issue.report') }}"
+                    class="btn btn-primary btn-lg me-2"
+                >
+                    <i class="bi bi-exclamation-triangle"></i>
+                    Report an Issue
+                </a>
+
+
+                <a
+                    href="{{ url_for('issue.my_reports') }}"
+                    class="btn btn-outline-primary btn-lg"
+                >
+                    <i class="bi bi-list-check"></i>
+                    Track Issue
+                </a>
+
+
+            <!-- ================================= -->
+            <!-- OFFICER -->
+            <!-- ================================= -->
+
+            {% elif session.get("role") == "officer" %}
+
+                <a
+                    href="{{ url_for('officer.dashboard') }}"
+                    class="btn btn-primary btn-lg"
+                >
+                    <i class="bi bi-speedometer2"></i>
+                    Officer Dashboard
+                </a>
+
+
+            <!-- ================================= -->
+            <!-- ADMIN -->
+            <!-- ================================= -->
+
+            {% elif session.get("role") == "admin" %}
+
+                <a
+                    href="{{ url_for('admin.dashboard') }}"
+                    class="btn btn-primary btn-lg"
+                >
+                    <i class="bi bi-speedometer2"></i>
+                    Admin Dashboard
+                </a>
+
+            {% endif %}
+
+
+        <!-- ========================================= -->
+        <!-- GUEST USER -->
+        <!-- ========================================= -->
+
+        {% else %}
+
+            <a
+                href="{{ url_for('auth.login') }}"
+                class="btn btn-primary btn-lg me-2"
+            >
+                <i class="bi bi-box-arrow-in-right"></i>
+                Login to Report
+            </a>
+
+
+            <a
+                href="{{ url_for('auth.register') }}"
+                class="btn btn-outline-primary btn-lg"
+            >
+                <i class="bi bi-person-plus"></i>
+                Register
+            </a>
+
+        {% endif %}
+
+
+    </div>
+
+
+    <!-- ========================================= -->
+    <!-- HOW IT WORKS -->
+    <!-- ========================================= -->
+
+    <div class="row text-center g-4 pb-5">
+
+
+        <div class="col-md-4">
+
+            <div class="card h-100 shadow-sm">
+
+                <div class="card-body">
+
+                    <i class="bi bi-exclamation-circle fs-1 text-primary"></i>
+
+                    <h4 class="mt-3">
+                        Report
+                    </h4>
+
+                    <p class="text-muted">
+                        Report local civic problems with a
+                        description, photo, and location.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="card h-100 shadow-sm">
+
+                <div class="card-body">
+
+                    <i class="bi bi-geo-alt fs-1 text-primary"></i>
+
+                    <h4 class="mt-3">
+                        Track
+                    </h4>
+
+                    <p class="text-muted">
+                        Track your reported issue and see
+                        its current status.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="card h-100 shadow-sm">
+
+                <div class="card-body">
+
+                    <i class="bi bi-check-circle fs-1 text-success"></i>
+
+                    <h4 class="mt-3">
+                        Resolve
+                    </h4>
+
+                    <p class="text-muted">
+                        Ward officers review issues and
+                        update their progress until resolved.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+{% endblock %}
